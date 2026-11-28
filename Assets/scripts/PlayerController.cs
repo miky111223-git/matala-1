@@ -14,8 +14,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private float sampleRadius = 2f;
     [SerializeField] private LineRenderer line;
-
     [SerializeField] private float heightOffSet = 0.5f;
+
+    private PlayerSelectionManager _PSN;
     
     NavMeshPath path;
 
@@ -70,5 +71,10 @@ public class PlayerController : MonoBehaviour
             }
         }
         return false;
+    }
+
+    public void SetPlayer(NavMeshAgent agent)
+    {
+        PlayerNav = agent;
     }
 }

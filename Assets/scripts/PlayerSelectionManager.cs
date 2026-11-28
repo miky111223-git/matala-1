@@ -18,22 +18,30 @@ public class PlayerSelectionManager : MonoBehaviour
     {
         _PC = GetComponent<PlayerController>();
     }
-    
+
     void Update()
     {
-        if (Input.GetMouseButton(0))
+        if (Input.GetMouseButtonDown(0))
         {
-            TryGetPlayer();
+            correntPlayer = GetPlayer();
+            if (correntPlayer != null)
+            { 
+                _PC.SetPlayer(correntPlayer);
+            }
         }
     }
     
-    void TryGetPlayer()
-    {
+    NavMeshAgent GetPlayer()
+    { 
+        
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
 
         if (Physics.Raycast(ray, out RaycastHit hit, math.INFINITY, playerLayer))
         {
             correntPlayer = hit.collider.GetComponentInParent<NavMeshAgent>();
+            return correntPlayer;
         }
+        
+        return null;
     }
 }
