@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
 {
     
     [SerializeField] LayerMask groundLayer;
-    [SerializeField] NavMeshAgent PlayerNav;
+    [SerializeField] private NavMeshAgent PlayerNav;
     [SerializeField] private Camera cam;
     [SerializeField] private float sampleRadius = 2f;
     [SerializeField] private LineRenderer line;
@@ -42,11 +42,7 @@ public class PlayerController : MonoBehaviour
             { 
                 
                 PlayerNav.SetDestination(targetPosition);
-               
-                if (!PlayerNav.isStopped && PlayerNav.remainingDistance <= 0.5f)
-                {
-                    Debug.Log("on position");
-                }
+                
             }
         }
     }
