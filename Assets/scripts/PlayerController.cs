@@ -6,6 +6,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Rendering;
 
+
+enum animation
+{
+    walking,
+    idle,
+}
+
 public class PlayerController : MonoBehaviour
 {
     
@@ -15,8 +22,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float sampleRadius = 2f;
     [SerializeField] private LineRenderer line;
     [SerializeField] private float heightOffSet = 0.5f;
-
-    private PlayerSelectionManager _PSN;
+    private bool isMoving = false;
+    animation currentAnimation;
     
     NavMeshPath path;
 
@@ -41,11 +48,26 @@ public class PlayerController : MonoBehaviour
         {      
             if (TryGetNavMeshPosition(out Vector3 targetPosition))
             { 
-                
+
                 PlayerNav.SetDestination(targetPosition);
-                
+
+            }
+            
+            if (!PlayerNav.isStopped && PlayerNav.remainingDistance <= 0.5f)
+            {
+                isMoving = true;
+                currentAnimation = animation.walking;
+                Debug.Log("on the way");
             }
         }
+        
+        if (!PlayerNav.isStopped && PlayerNav.remainingDistance <= 0.5f && isMoving) 
+        { 
+            isMoving = false; 
+            currentAnimation = animation.idle; 
+            Debug.Log("on position"); 
+        }
+
     }
 
     void DrawPath(Vector3[] corners)
