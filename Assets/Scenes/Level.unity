@@ -3867,6 +3867,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 234973047}
     - target: {fileID: 8762107408208608657, guid: fc7229eb159d5c54aa83a261fe267ab7, type: 3}
+      propertyPath: defaultPlayerNav
+      value: 
+      objectReference: {fileID: 234973047}
+    - target: {fileID: 8762107408208608657, guid: fc7229eb159d5c54aa83a261fe267ab7, type: 3}
       propertyPath: groundLayer.m_Bits
       value: 8
       objectReference: {fileID: 0}
