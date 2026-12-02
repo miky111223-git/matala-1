@@ -6,16 +6,24 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Rendering;
 
+
+enum animation
+{
+    walking,
+    idle,
+}
+
 public class PlayerController : MonoBehaviour
 {
     
     [SerializeField] LayerMask groundLayer;
-    [SerializeField] NavMeshAgent PlayerNav;
+    [SerializeField] private NavMeshAgent PlayerNav;
     [SerializeField] private Camera cam;
     [SerializeField] private float sampleRadius = 2f;
     [SerializeField] private LineRenderer line;
-
     [SerializeField] private float heightOffSet = 0.5f;
+    private bool isMoving = false;
+    animation currentAnimation;
     
     NavMeshPath path;
 
@@ -40,15 +48,26 @@ public class PlayerController : MonoBehaviour
         {      
             if (TryGetNavMeshPosition(out Vector3 targetPosition))
             { 
-                
+
                 PlayerNav.SetDestination(targetPosition);
-               
-                if (!PlayerNav.isStopped && PlayerNav.remainingDistance <= 0.5f)
-                {
-                    Debug.Log("on position");
-                }
+
+            }
+            
+            if (!PlayerNav.isStopped && PlayerNav.remainingDistance <= 0.5f)
+            {
+                isMoving = true;
+                currentAnimation = animation.walking;
+                Debug.Log("on the way");
             }
         }
+        
+        if (!PlayerNav.isStopped && PlayerNav.remainingDistance <= 0.5f && isMoving) 
+        { 
+            isMoving = false; 
+            currentAnimation = animation.idle; 
+            Debug.Log("on position"); 
+        }
+
     }
 
     void DrawPath(Vector3[] corners)
@@ -74,5 +93,10 @@ public class PlayerController : MonoBehaviour
             }
         }
         return false;
+    }
+
+    public void SetPlayer(NavMeshAgent agent)
+    {
+        PlayerNav = agent;
     }
 }
