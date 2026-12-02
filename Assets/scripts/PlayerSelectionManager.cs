@@ -10,14 +10,14 @@ using UnityEngine.Rendering;
 
 public class PlayerSelectionManager : MonoBehaviour
 {
-    [SerializeField] LayerMask playerLayer;
-    [SerializeField] private Camera cam;
-    private NavMeshAgent correntPlayer;
-    PlayerController _PC;
+    [SerializeField] LayerMask playerLayer; //pick player layer for the playable character 
+    [SerializeField] private Camera cam; //pick the main camera from where the game will be play
+    private NavMeshAgent correntPlayer; //this will mark what character will be control 
+    PlayerController playerController; //
 
     void Awake()
     {
-        _PC = GetComponent<PlayerController>();
+        playerController = GetComponent<PlayerController>();
     }
 
     void Update()
@@ -27,7 +27,7 @@ public class PlayerSelectionManager : MonoBehaviour
             correntPlayer = GetPlayer();
             if (correntPlayer != null)
             { 
-                _PC.SetPlayer(correntPlayer);
+                playerController.SetPlayer(correntPlayer);
             }
         }
     }
