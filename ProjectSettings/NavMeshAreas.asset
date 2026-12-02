@@ -12,13 +12,13 @@ NavMeshProjectSettings:
   - name: Jump
     cost: 5
   - name: fast
-    cost: 3
+    cost: 4
   - name: slow
     cost: 1
   - name: dont
     cost: 10000
-  - name: cheats
-    cost: 100
+  - name: 
+    cost: 1
   - name: 
     cost: 1
   - name: 
