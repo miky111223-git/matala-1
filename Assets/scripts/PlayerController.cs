@@ -38,7 +38,7 @@ public class PlayerController : MonoBehaviour
         {
             line.positionCount = 0;
         }
-        
+
         if (isMoving && playerNav.remainingDistance == 0f) 
         {
             isMoving = false;
@@ -73,7 +73,6 @@ public class PlayerController : MonoBehaviour
 
     bool TryGetNavMeshPosition(out Vector3 navMeshPoint)
     {
-        Debug.Log("TryGetNavMeshPosition");
         navMeshPoint = Vector3.zero;
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
 
