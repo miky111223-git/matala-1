@@ -7,10 +7,10 @@ public class PlayerController : MonoBehaviour
     const string RUN_ANIM_TRIGGER = "IsRun";
     
     [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private Camera cam;
+    [SerializeField] private Camera mainCamera;
     [SerializeField] private GameObject defaultPlayer;
+    [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float sampleRadius = 2f;
-    [SerializeField] private LineRenderer line;
     [SerializeField] private float heightOffSet = 0.5f;
 
     private bool isMoving = false;
@@ -20,16 +20,20 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
-        line.useWorldSpace = true;
-        playerNav = defaultPlayer.GetComponent<NavMeshAgent>();
-        playerAnimator = defaultPlayer.GetComponent<Animator>();
+        lineRenderer.enabled = true;
+        
+        if (defaultPlayer)
+        {
+            playerNav = defaultPlayer.GetComponent<NavMeshAgent>();
+            playerAnimator = defaultPlayer.GetComponent<Animator>();
+        }
     }
 
     void Update()
     {
         if (!playerNav)
         {
-            Debug.Log("no player selected");
+            // no player selected (in case defaultPlayer == null)
             return;
         }
 
@@ -39,7 +43,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            line.positionCount = 0;
+            lineRenderer.positionCount = 0;
         }
 
         if (isMoving && playerNav.remainingDistance == 0f) 
@@ -55,28 +59,23 @@ public class PlayerController : MonoBehaviour
                 playerNav.SetDestination(targetPosition);
                 isMoving = true;
                 playerAnimator.SetBool(RUN_ANIM_TRIGGER, true);
-                Debug.Log($"omw to {targetPosition}");
-            }
-            else
-            {
-                Debug.Log("cannot go there");
             }
         }
     }
 
     void DrawPath(Vector3[] corners)
     {
-        line.positionCount = corners.Length;
+        lineRenderer.positionCount = corners.Length;
         for (int i = 0; i < corners.Length; i++)
         {
-            line.SetPosition(i, corners[i] + Vector3.up * heightOffSet);
+            lineRenderer.SetPosition(i, corners[i] + Vector3.up * heightOffSet);
         }
     }
 
     bool TryGetNavMeshPosition(out Vector3 navMeshPoint)
     {
         navMeshPoint = Vector3.zero;
-        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+        Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
 
         bool raycastSuccess = Physics.Raycast(ray, out RaycastHit hit, math.INFINITY, groundLayer);
 

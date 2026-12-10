@@ -1,12 +1,10 @@
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.Serialization;
 
 public class PlayerSelectionManager : MonoBehaviour
 {
     [SerializeField] LayerMask playerLayer; //pick player layer for the playable character 
-    [FormerlySerializedAs("cam")] [SerializeField] private Camera mainCamera; //pick the main camera from where the game will be play
+    [SerializeField] private Camera mainCamera; //pick the main camera from where the game will be play
     [SerializeField] PlayerController playerController;
     
     void Update()
