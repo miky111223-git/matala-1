@@ -2,34 +2,37 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 
-enum AnimationType
-{
-    Walking,
-    Idle,
-}
-
 public class PlayerController : MonoBehaviour
 {
+    const string RUN_ANIM_TRIGGER = "IsRun";
+    
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Camera cam;
-    [SerializeField] private NavMeshAgent defaultPlayerNav;
+    [SerializeField] private GameObject defaultPlayer;
     [SerializeField] private float sampleRadius = 2f;
     [SerializeField] private LineRenderer line;
     [SerializeField] private float heightOffSet = 0.5f;
-    
+
     private bool isMoving = false;
-    private AnimationType currentAnimationType;
     private NavMeshPath path;
     private NavMeshAgent playerNav;
+    private Animator playerAnimator;
 
     void Awake()
     {
         line.useWorldSpace = true;
-        playerNav = defaultPlayerNav;
+        playerNav = defaultPlayer.GetComponent<NavMeshAgent>();
+        playerAnimator = defaultPlayer.GetComponent<Animator>();
     }
-    
+
     void Update()
     {
+        if (!playerNav)
+        {
+            Debug.Log("no player selected");
+            return;
+        }
+
         if (playerNav.hasPath && !playerNav.pathPending)
         {
             DrawPath(playerNav.path.corners);
@@ -42,8 +45,7 @@ public class PlayerController : MonoBehaviour
         if (isMoving && playerNav.remainingDistance == 0f) 
         {
             isMoving = false;
-            currentAnimationType = AnimationType.Idle;
-            Debug.Log("on position");
+            playerAnimator.SetBool(RUN_ANIM_TRIGGER, false);
         }
 
         if (Input.GetMouseButtonDown(1))
@@ -52,8 +54,8 @@ public class PlayerController : MonoBehaviour
             {
                 playerNav.SetDestination(targetPosition);
                 isMoving = true;
-                currentAnimationType = AnimationType.Walking;
-                Debug.Log("im on ma way");
+                playerAnimator.SetBool(RUN_ANIM_TRIGGER, true);
+                Debug.Log($"omw to {targetPosition}");
             }
             else
             {
@@ -76,19 +78,20 @@ public class PlayerController : MonoBehaviour
         navMeshPoint = Vector3.zero;
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, math.INFINITY, groundLayer))
+        bool raycastSuccess = Physics.Raycast(ray, out RaycastHit hit, math.INFINITY, groundLayer);
+
+        if (raycastSuccess && NavMesh.SamplePosition(hit.point, out NavMeshHit meshHit, sampleRadius, NavMesh.AllAreas))
         {
-            if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, sampleRadius, NavMesh.AllAreas))
-            {
-                navMeshPoint = hit.point;
-                return true;
-            }
+            navMeshPoint = meshHit.position;
+            return true;
         }
+
         return false;
     }
 
-    public void SetPlayer(NavMeshAgent agent)
+    public void SetPlayer(GameObject player)
     {
-        playerNav = agent;
+        playerNav = player.GetComponent<NavMeshAgent>();
+        playerAnimator = player.GetComponent<Animator>();
     }
 }
